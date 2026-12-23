@@ -4,6 +4,10 @@ Build 3D models with your voice or a photo. A Python server turns requests into 
 
 > **Status:** pivoted and not maintained. The parts work as a prototype, but setup is manual.
 
+[![Watch the demo](https://img.youtube.com/vi/4FdDt-aq6Co/hqdefault.jpg)](https://youtu.be/4FdDt-aq6Co)
+
+[Watch the demo on YouTube](https://youtu.be/4FdDt-aq6Co)
+
 ## How it works
 
 ```mermaid
