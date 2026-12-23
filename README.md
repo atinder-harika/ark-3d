@@ -2,7 +2,7 @@
 
 Build 3D models with your voice or a photo. A Python server turns requests into 3D models, and a Unity app shows them.
 
-**Status: prototype.** It's being turned into a runnable app. See [issue #3](https://github.com/atinder-harika/ark-model-server/issues/3).
+> **Status:** pivoted and not maintained. The parts work as a prototype, but setup is manual.
 
 ## How it works
 
@@ -22,7 +22,7 @@ flowchart LR
 
 A.R.K. started as a capstone idea: control 3D models by voice and hand, shown on a Pepper's ghost display. An early web prototype tested whether a browser frontend could do the job before committing to Unity. The project then moved to a Unity client backed by this server, which generates the scripts that build each model.
 
-The hand control and Pepper's ghost display were never built.
+The hand control and Pepper's ghost display were never built. It was more than we could finish in time, and a laptop with 6 GB of video memory was too small for the image to 3D model.
 
 ## Credits
 
@@ -32,7 +32,7 @@ The hand control and Pepper's ghost display were never built.
 ## Limitations and what I'd do next
 
 - The Unity client has known bugs and needs local setup.
-- This isn't a Model Context Protocol server yet. Making it one is tracked in [issue #4](https://github.com/atinder-harika/ark-model-server/issues/4).
+- This isn't a Model Context Protocol server.
 - Blender must be installed on the same machine as the server.
 
 ## Current Scope
@@ -62,7 +62,7 @@ pip install -r requirements.txt
 
 3. Ensure `GEMINI_API_KEY` is set for the language model path.
 4. Ensure Blender CLI is installed and accessible.
-5. Set `GEMINI_API_KEY`, `TRIPOSG_SPACE_URL`, and optionally `TRIPOSG_HF_TOKEN` or `IMAGE_3D_HF_TOKEN` in [server/.env](server/.env).
+5. Set `GEMINI_API_KEY`, `TRIPOSG_SPACE_URL`, and optionally `TRIPOSG_HF_TOKEN` or `IMAGE_3D_HF_TOKEN` in `server/.env`.
 6. Start API server:
 
 ```bash
@@ -72,7 +72,7 @@ python main.py
 
 ## Key Environment Variables
 
-Set in [server/.env](server/.env):
+Set in `server/.env`:
 
 - `GEMINI_API_KEY` (primary language model key)
 - `GEMINI_MODEL` (default: `gemini-2.5-flash`)
@@ -99,6 +99,8 @@ Core:
 Image-to-3D:
 
 - `POST /api/image-to-3d`
+- `POST /api/image-to-3d/base64`
+- `POST /api/prompt-to-3d`
 - `GET /api/image-to-3d/jobs`
 - `GET /api/image-to-3d/jobs/{job_id}`
 - `GET /api/image-to-3d/provider-check`
@@ -156,6 +158,6 @@ From repo root:
 
 ## Notes
 
-- Generated runtime artifacts are written under [server/generated](server/generated).
+- Generated runtime artifacts are written under `server/generated`.
 - Meshes must remain modular; do not join objects during generation.
 - Image-to-3D now depends on the configured TripoSG Space.
